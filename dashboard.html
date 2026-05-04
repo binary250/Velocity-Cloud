@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Velocity Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <a href="home.html" class="sidebar-brand">
+        <i data-lucide="cloud" style="color:#3b82f6;width:22px;height:22px;stroke-width:2.5"></i>
+        Velocity Cloud
+      </a>
+
+      <div class="sidebar-user">
+        <img id="userPhoto" src="https://ui-avatars.com/api/?name=User&background=3b82f6&color=fff" alt="Avatar"
+          class="user-avatar" />
+        <div class="user-info">
+          <div class="user-name" id="userName">Loading…</div>
+          <div class="user-email" id="userEmail"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-storage">
+        <div class="ss-label">Storage</div>
+        <div class="ss-bar">
+          <div class="ss-fill" id="storageBarFill"></div>
+        </div>
+        <div class="ss-text">
+          <span id="storageText">0 GB / 15 GB</span>
+          <span id="storagePercent">0%</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Library</div>
+        <a class="nav-item active" href="#" data-filter="all">
+          <i data-lucide="folder-open"></i> All Files
+        </a>
+        <a class="nav-item" href="#" data-filter="images">
+          <i data-lucide="image"></i> Images
+        </a>
+        <a class="nav-item" href="#" data-filter="documents">
+          <i data-lucide="file-text"></i> Documents
+        </a>
+        <a class="nav-item" href="#" data-filter="videos">
+          <i data-lucide="video"></i> Videos
+        </a>
+        <a class="nav-item" href="#" data-filter="audio">
+          <i data-lucide="music"></i> Audio
+        </a>
+
+        <div class="nav-section-label">Account</div>
+        <a class="nav-item" href="settings.html">
+          <i data-lucide="settings"></i> Settings
+        </a>
+      </nav>
+
+      <div class="storage-breakdown">
+        <div class="sb-title">Breakdown</div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:#6c63ff"></div><span class="sb-name">Images</span><span class="sb-size"
+            id="sb-images">–</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:#2dd4bf"></div><span class="sb-name">Documents</span><span
+            class="sb-size" id="sb-documents">–</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:#fb7185"></div><span class="sb-name">Video</span><span class="sb-size"
+            id="sb-videos">–</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:#a78bfa"></div><span class="sb-name">Audio</span><span class="sb-size"
+            id="sb-audio">–</span>
+        </div>
+        <div class="sb-item">
+          <div class="sb-dot" style="background:rgba(255,255,255,0.15)"></div><span class="sb-name">Other</span><span
+            class="sb-size" id="sb-other">–</span>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="logoutBtn" class="nav-item" style="width:100%">
+          <i data-lucide="log-out"></i> Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title">My Vault</span>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <i data-lucide="search" class="search-icon" style="width:14px;height:14px"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search files…" />
+          </div>
+          <a href="settings.html" id="settingsLink">Settings</a>
+          <button id="logoutBtnTop" style="display:none"></button>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+
+        <!-- Stats row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sc-label">Total Files</div>
+            <div class="sc-val" id="statFiles">–</div>
+            <div class="sc-sub">in your vault</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Folders</div>
+            <div class="sc-val sc-accent" id="statFolders">–</div>
+            <div class="sc-sub">organized</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Storage Used</div>
+            <div class="sc-val sc-teal" id="statStorage">–</div>
+            <div class="sc-sub">of 15 GB</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Free Space</div>
+            <div class="sc-val sc-rose" id="statFree">–</div>
+            <div class="sc-sub">available</div>
+          </div>
+        </div>
+
+        <!-- Upload zone -->
+        <div class="upload-zone" id="uploadBox">
+          <input type="file" id="fileInput" multiple />
+          <i data-lucide="cloud-upload" class="upload-icon" style="width:32px;height:32px;color:var(--muted)"></i>
+          <div class="upload-zone-content">
+            <div class="upload-title">Drop files here to upload</div>
+            <div class="upload-sub">Any file type · No size limit</div>
+          </div>
+          <button id="uploadBtn" type="button">Choose files</button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="breadcrumb" id="breadcrumb"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="folderCount" style="font-size:12px;color:var(--muted)"></span>
+            <button id="createFolderBtn" class="btn-new-folder">
+              <i data-lucide="folder-plus" style="width:14px;height:14px"></i> New Folder
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="section-head">
+          <h2>Files</h2>
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="images">Images</button>
+            <button class="filter-pill" data-filter="documents">Documents</button>
+            <button class="filter-pill" data-filter="videos">Videos</button>
+            <button class="filter-pill" data-filter="audio">Audio</button>
+          </div>
+        </div>
+
+        <!-- File list -->
+        <div id="fileList" class="file-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="previewFileName">Preview</h3>
+        <button class="modal-close" id="closeModal"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      <div class="modal-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal-content" style="max-width:520px">
+      <div class="modal-header">
+        <h3>Share File</h3>
+        <button class="modal-close" id="closeShareModal"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      <div class="share-modal-body">
+        <div class="share-file-preview">
+          <div class="share-file-icon" id="shareFileIcon">📄</div>
+          <div>
+            <div class="share-file-name" id="shareFileName">File Name</div>
+            <div class="share-file-hint">Anyone with this link can view this file</div>
+          </div>
+        </div>
+        <div class="share-input-row">
+          <input type="text" id="shareLink" class="share-url-input" readonly />
+          <button id="copyLinkBtn"><span id="copyBtnText">Copy link</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Folder Modal -->
+  <div class="modal-overlay" id="createFolderModal">
+    <div class="modal-small">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>New Folder</h3>
+        <button class="modal-close" id="closeFolderModal"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      <input id="folderNameInput" class="input" placeholder="Folder name" />
+      <div class="modal-actions">
+        <button id="cancelFolderBtn" class="modal-btn modal-btn-ghost">Cancel</button>
+        <button id="createFolderConfirmBtn" class="modal-btn modal-btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move File Modal -->
+  <div class="modal-overlay" id="moveFileModal">
+    <div class="modal-small">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Move to…</h3>
+        <button class="modal-close" id="closeMoveModal"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      <div style="margin-top:12px;max-height:280px;overflow:auto" id="folderList"></div>
+      <div class="modal-actions">
+        <button id="cancelMoveBtn" class="modal-btn modal-btn-ghost">Cancel</button>
+        <button id="moveFileConfirmBtn" class="modal-btn modal-btn-primary">Move here</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    // Sidebar nav filter wiring
+    document.querySelectorAll('.sidebar-nav .nav-item[data-filter]').forEach(item => {
+      item.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-nav .nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        const filter = item.getAttribute('data-filter');
+        // Sync with filter pills
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-filter') === filter);
+        });
+        // Trigger filter
+        if (window._filterFiles) window._filterFiles('', filter);
+      });
+    });
+    // Sync top logout to sidebar logout
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      // app.js handles this via its own logoutBtn reference
+    });
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

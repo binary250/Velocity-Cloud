@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings — Velocity Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+  --bg:       #000000;
+  --surface:  #111111;
+  --surface2: #161616;
+  --surface3: #1f1f1f;
+  --border:   #1f1f1f;
+  --border2:  #2e2e2e;
+  --accent:   #3b82f6;
+  --accent2:  #60a5fa;
+  --rose:     #fb7185;
+  --green:    #34d399;
+  --amber:    #fbbf24;
+  --text:     #ffffff;
+  --muted:    #a1a1aa;
+  --muted2:   rgba(161,161,170,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Geist', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOP NAV ── */
+nav {
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+.nav-brand i { color: var(--accent); font-size: 22px; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: 'Geist', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn:hover { color: var(--text); background: var(--surface2); border-color: var(--border); }
+.nav-btn.danger:hover { color: var(--rose); background: rgba(251,113,133,0.07); border-color: rgba(251,113,133,0.2); }
+
+/* ── PAGE SHELL ── */
+.page {
+  display: flex;
+  min-height: calc(100vh - 60px);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  gap: 0;
+}
+
+/* ── LEFT SIDEBAR ── */
+.settings-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 36px 0 36px;
+  position: sticky;
+  top: 60px;
+  align-self: flex-start;
+  height: calc(100vh - 60px);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted2);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0 16px;
+  margin-bottom: 8px;
+  margin-top: 20px;
+}
+.sidebar-heading:first-child { margin-top: 0; }
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1px;
+}
+.sidebar-link i { font-size: 15px; width: 16px; height: 16px; flex-shrink: 0; }
+.sidebar-link:hover { background: var(--surface2); color: var(--text); }
+.sidebar-link.active { background: rgba(59,130,246,0.1); color: var(--accent2); }
+.sidebar-link.danger { color: var(--muted); }
+.sidebar-link.danger:hover { background: rgba(251,113,133,0.07); color: var(--rose); }
+.sidebar-link.danger.active { background: rgba(251,113,133,0.07); color: var(--rose); }
+
+/* ── MAIN CONTENT ── */
+.settings-main {
+  flex: 1;
+  padding: 36px 0 60px 40px;
+  max-width: 680px;
+}
+
+/* Each panel */
+.settings-panel { display: none; }
+.settings-panel.active { display: block; }
+
+.panel-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.panel-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-header-text {}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.card-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-body { padding: 24px; }
+.card-body + .card-body { padding-top: 0; }
+
+.card-footer {
+  padding: 14px 24px;
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-footer-hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── AVATAR ROW ── */
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.avatar-wrap { position: relative; flex-shrink: 0; }
+.avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border2);
+  display: block;
+}
+.avatar-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--surface3);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.avatar-badge:hover { background: var(--accent); }
+.avatar-badge i { font-size: 10px; color: var(--text); }
+.avatar-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.avatar-info p { font-size: 12px; color: var(--muted); }
+
+/* ── FORM ELEMENTS ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-row.single { grid-template-columns: 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.field input {
+  padding: 9px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Geist', sans-serif;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+.field input:focus { outline: none; border-color: rgba(59,130,246,0.5); }
+.field input:disabled { color: var(--muted2); cursor: not-allowed; }
+.field input::placeholder { color: var(--muted2); }
+
+.field-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Geist', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn i { font-size: 14px; }
+
+.btn-primary { background: var(--text); color: #000; }
+.btn-primary:hover { background: #e5e5e5; }
+
+.btn-secondary { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+.btn-secondary:hover { color: var(--text); border-color: var(--border2); background: var(--surface3); }
+
+.btn-blue { background: var(--accent); color: #fff; }
+.btn-blue:hover { background: #2563eb; }
+
+.btn-danger-outline { background: transparent; color: var(--rose); border: 1px solid rgba(251,113,133,0.3); }
+.btn-danger-outline:hover { background: rgba(251,113,133,0.08); border-color: rgba(251,113,133,0.5); }
+
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* ── STORAGE VISUAL ── */
+.storage-visual {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+.storage-ring-wrap { flex-shrink: 0; position: relative; width: 72px; height: 72px; }
+.storage-ring-wrap svg { transform: rotate(-90deg); }
+.storage-ring-track { fill: none; stroke: var(--surface3); stroke-width: 6; }
+.storage-ring-fill { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+.storage-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+.storage-ring-label span { font-size: 9px; color: var(--muted); }
+
+.storage-details { flex: 1; }
+.storage-details h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.storage-bar-wrap {
+  height: 4px;
+  background: var(--surface3);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.storage-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.8s ease;
+  width: 0%;
+}
+.storage-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 99px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.plan-badge i { font-size: 11px; color: var(--amber); }
+
+/* ── INFO / WARN BOXES ── */
+.info-box {
+  display: flex;
+  gap: 10px;
+  background: rgba(59,130,246,0.05);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.info-box i { font-size: 15px; color: var(--accent2); flex-shrink: 0; margin-top: 1px; }
+.info-box p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.danger-box {
+  background: rgba(251,113,133,0.04);
+  border: 1px solid rgba(251,113,133,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(251,113,133,0.1);
+}
+.danger-row:last-child { border-bottom: none; }
+.danger-row-text h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.danger-row-text p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ── TOAST ── */
+.toast-container {
+  position: fixed; top: 20px; right: 20px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 2000;
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 6px; padding: 12px 14px;
+  min-width: 280px; max-width: 360px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  animation: toastIn 0.25s cubic-bezier(0.16,1,0.3,1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error   { border-left: 3px solid var(--rose); }
+.toast.info    { border-left: 3px solid var(--accent); }
+.toast-icon {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;
+}
+.toast.success .toast-icon { background: rgba(52,211,153,0.12); color: var(--green); }
+.toast.error   .toast-icon { background: rgba(251,113,133,0.12); color: var(--rose); }
+.toast.info    .toast-icon { background: rgba(59,130,246,0.12);  color: var(--accent2); }
+.toast-content { flex: 1; }
+.toast-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 1px; }
+.toast-message { font-size: 11px; color: var(--muted); }
+.toast-close { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 13px; padding: 0; transition: color 0.15s; flex-shrink: 0; }
+.toast-close:hover { color: var(--text); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── CONFIRM MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  animation: modalIn 0.2s cubic-bezier(0.16,1,0.3,1);
+  overflow: hidden;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-head {
+  padding: 22px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.modal-icon {
+  width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.modal-icon.danger { background: rgba(251,113,133,0.12); color: var(--rose); }
+.modal-icon.info   { background: rgba(59,130,246,0.12);  color: var(--accent2); }
+.modal-icon.warn   { background: rgba(251,191,36,0.12);  color: var(--amber); }
+
+.modal-head-text h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.3px; }
+.modal-head-text p  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.modal-body { padding: 0 24px 20px; }
+
+.modal-input-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  display: block; margin-bottom: 6px;
+}
+.modal-input {
+  width: 100%; padding: 9px 12px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 6px; color: var(--text); font-size: 13px;
+  font-family: 'Geist', sans-serif; outline: none; transition: border-color 0.15s;
+}
+.modal-input:focus { border-color: rgba(251,113,133,0.5); }
+.modal-input.blue:focus { border-color: rgba(59,130,246,0.5); }
+.modal-hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+.modal-foot {
+  padding: 14px 24px;
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* ── UPGRADE MODAL ── */
+.upgrade-modal { max-width: 680px; }
+.upgrade-plans {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; padding: 0 24px 20px;
+}
+.plan-card {
+  border: 1px solid var(--border2); border-radius: 8px;
+  padding: 18px; cursor: pointer; transition: all 0.15s; position: relative;
+}
+.plan-card:hover { border-color: var(--border2); background: var(--surface2); }
+.plan-card.selected { border-color: var(--accent); background: rgba(59,130,246,0.06); }
+.plan-card .plan-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.plan-card .plan-price { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.plan-card .plan-price span { font-size: 12px; color: var(--muted); font-weight: 400; }
+.plan-card .plan-storage { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.plan-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.plan-card ul li { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.plan-card ul li i { color: var(--green); font-size: 12px; }
+.plan-badge-popular {
+  position: absolute; top: -1px; right: 12px;
+  background: var(--accent); color: white;
+  font-size: 9px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 0 0 6px 6px;
+}
+
+/* ── REAUTH MODAL ── */
+.reauth-note { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .page { flex-direction: column; padding: 0 20px; gap: 0; }
+  .settings-sidebar {
+    width: 100%; position: static; height: auto;
+    border-right: none; border-bottom: 1px solid var(--border);
+    padding: 16px 0; display: flex; flex-direction: row; flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sidebar-heading { display: none; }
+  .sidebar-link { width: auto; padding: 7px 12px; font-size: 12px; }
+  .settings-main { padding: 24px 0 48px; }
+  .form-row { grid-template-columns: 1fr; }
+  .storage-visual { flex-direction: column; align-items: flex-start; }
+  .danger-row { flex-direction: column; align-items: flex-start; }
+  .upgrade-plans { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav>
+  <a href="home.html" class="nav-brand">
+    <i data-lucide="cloud" style="color:#3b82f6;width:22px;height:22px;stroke-width:2.5"></i>
+    Velocity Cloud
+  </a>
+  <div class="nav-right">
+    <a href="dashboard.html" class="nav-btn"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <button id="logoutBtn" class="nav-btn danger"><i data-lucide="log-out"></i> Sign out</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT SIDEBAR NAV -->
+  <aside class="settings-sidebar">
+    <div class="sidebar-heading">Account</div>
+    <a class="sidebar-link active" data-panel="profile">
+      <i data-lucide="user"></i> Profile
+    </a>
+    <a class="sidebar-link" data-panel="security">
+      <i data-lucide="lock"></i> Security
+    </a>
+
+    <div class="sidebar-heading">Vault</div>
+    <a class="sidebar-link" data-panel="storage">
+      <i data-lucide="hard-drive"></i> Storage
+    </a>
+
+    <div class="sidebar-heading">Advanced</div>
+    <a class="sidebar-link danger" data-panel="danger">
+      <i data-lucide="triangle-alert"></i> Danger Zone
+    </a>
+  </aside>
+
+  <!-- MAIN PANELS -->
+  <main class="settings-main">
+
+    <!-- ── PROFILE ── -->
+    <section class="settings-panel active" id="panel-profile">
+      <div class="panel-title">Profile</div>
+      <div class="panel-desc">Manage your public identity and contact info.</div>
+
+      <!-- Avatar card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-text">
+            <div class="card-title">Profile photo</div>
+            <div class="card-subtitle">Shown across Velocity Cloud</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="avatar-row">
+            <div class="avatar-wrap">
+              <img id="profilePhoto" src="https://ui-avatars.com/api/?name=User&background=3b82f6&color=fff" alt="Avatar" class="avatar-img" />
+              <div class="avatar-badge" onclick="document.getElementById('photoInput').click()">
+                <i data-lucide="pencil" style="width:10px;height:10px"></i>
+              </div>
+              <input type="file" id="photoInput" accept="image/*" style="display:none" />
+            </div>
+            <div class="avatar-info">
+              <h4 id="avatarName">Your Name</h4>
+              <p>JPG, PNG or GIF · Max 2 MB</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-footer-hint">Click the pencil icon to upload a new photo.</span>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('photoInput').click()">
+            <i data-lucide="upload"></i> Upload
+          </button>
+        </div>
+      </div>
+
+      <!-- Name / Email card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-text">
+            <div class="card-title">Personal information</div>
+            <div class="card-subtitle">Update your name and email address</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="field">
+              <label for="displayName">Display name</label>
+              <input type="text" id="displayName" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="your@email.com" disabled />
+            </div>
+          </div>
+          <div class="form-row single">
+            <div class="field">
+              <label for="photoURL">Photo URL <span style="color:var(--muted2);font-size:9px;font-family:inherit;text-transform:none;letter-spacing:0">(optional)</span></label>
+              <input type="url" id="photoURL" placeholder="https://example.com/photo.jpg" />
+              <span class="field-hint">Or upload a file using the card above.</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-footer-hint">Changes will be reflected immediately across your account.</span>
+          <div style="display:flex;gap:8px">
+            <button id="cancelBtn" class="btn btn-secondary btn-sm">Cancel</button>
+            <button id="updateProfileBtn" class="btn btn-primary btn-sm">
+              <i data-lucide="save"></i> Save changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECURITY ── -->
+    <section class="settings-panel" id="panel-security">
+      <div class="panel-title">Security</div>
+      <div class="panel-desc">Manage your password and account access.</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-text">
+            <div class="card-title">Change password</div>
+            <div class="card-subtitle">Pick a strong, unique password</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="info-box">
+            <i data-lucide="info"></i>
+            <p>Use at least 8 characters with a mix of uppercase, lowercase, numbers, and symbols for a strong password.</p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="newPassword">New password</label>
+              <input type="password" id="newPassword" placeholder="Min. 8 characters" />
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <input type="password" id="confirmPassword" placeholder="Repeat password" />
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-footer-hint">You may be asked to sign in again after changing your password.</span>
+          <button id="changePasswordBtn" class="btn btn-primary btn-sm">
+            <i data-lucide="lock"></i> Update password
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STORAGE ── -->
+    <section class="settings-panel" id="panel-storage">
+      <div class="panel-title">Storage</div>
+      <div class="panel-desc">Monitor your vault usage and manage your plan.</div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-text">
+            <div class="card-title">Usage overview</div>
+            <div class="card-subtitle">Your current storage consumption</div>
+          </div>
+          <div class="plan-badge"><i data-lucide="star" style="width:11px;height:11px"></i> Free · 15 GB</div>
+        </div>
+        <div class="storage-visual">
+          <div class="storage-ring-wrap">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle class="storage-ring-track" cx="36" cy="36" r="30" />
+              <circle class="storage-ring-fill" id="storageRingFill" cx="36" cy="36" r="30"
+                stroke-dasharray="188.5"
+                stroke-dashoffset="188.5" />
+            </svg>
+            <div class="storage-ring-label">
+              <strong id="ringPercent">0%</strong>
+              <span>used</span>
+            </div>
+          </div>
+          <div class="storage-details">
+            <h4>Storage used</h4>
+            <div class="storage-bar-wrap">
+              <div class="storage-bar-fill" id="storageBarFill"></div>
+            </div>
+            <div class="storage-meta">
+              <span id="storageText">0 GB / 15 GB</span>
+              <span id="storageFree">15 GB free</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-footer-hint">Free plan includes 15 GB. Upgrade for up to 5 TB.</span>
+          <button id="upgradePlanBtn" class="btn btn-blue btn-sm">
+            <i data-lucide="zap"></i> Upgrade plan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DANGER ZONE ── -->
+    <section class="settings-panel" id="panel-danger">
+      <div class="panel-title">Danger Zone</div>
+      <div class="panel-desc">Irreversible actions — proceed with caution.</div>
+
+      <div class="danger-box">
+        <div class="danger-row">
+          <div class="danger-row-text">
+            <h4>Delete all files</h4>
+            <p>Permanently removes every file in your vault. This cannot be undone.</p>
+          </div>
+          <button id="deleteFilesBtn" class="btn btn-danger-outline btn-sm">
+            <i data-lucide="trash-2"></i> Delete files
+          </button>
+        </div>
+        <div class="danger-row">
+          <div class="danger-row-text">
+            <h4>Delete account</h4>
+            <p>Permanently deletes your account and all associated data. There is no recovery.</p>
+          </div>
+          <button id="deleteAccountBtn" class="btn btn-danger-outline btn-sm">
+            <i data-lucide="user-minus"></i> Delete account
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ── CONFIRM: DELETE FILES ── -->
+<div class="modal-overlay" id="deleteFilesModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon danger"><i data-lucide="trash-2"></i></div>
+      <div class="modal-head-text">
+        <h3>Delete all files</h3>
+        <p>Every file in your vault will be permanently removed. This action cannot be undone.</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <label class="modal-input-label">Type <strong style="color:var(--rose)">DELETE</strong> to confirm</label>
+      <input class="modal-input" id="deleteFilesConfirmInput" placeholder="DELETE" autocomplete="off" />
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary btn-sm" id="deleteFilesCancel">Cancel</button>
+      <button class="btn btn-sm" id="deleteFilesConfirm" style="background:var(--rose);color:#000;opacity:0.4;pointer-events:none">
+        <i data-lucide="trash-2"></i> Delete all files
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONFIRM: DELETE ACCOUNT ── -->
+<div class="modal-overlay" id="deleteAccountModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon danger"><i data-lucide="user-minus"></i></div>
+      <div class="modal-head-text">
+        <h3>Delete your account</h3>
+        <p>Your account and all associated files will be permanently deleted. There is no recovery.</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <label class="modal-input-label">Type <strong style="color:var(--rose)">DELETE</strong> to confirm</label>
+      <input class="modal-input" id="deleteAccountConfirmInput" placeholder="DELETE" autocomplete="off" />
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary btn-sm" id="deleteAccountCancel">Cancel</button>
+      <button class="btn btn-sm" id="deleteAccountConfirm" style="background:var(--rose);color:#000;opacity:0.4;pointer-events:none">
+        <i data-lucide="user-minus"></i> Delete account
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── RE-AUTH MODAL ── -->
+<div class="modal-overlay" id="reauthModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon warn"><i data-lucide="shield-alert"></i></div>
+      <div class="modal-head-text">
+        <h3>Confirm your identity</h3>
+        <p>For security, please re-enter your password to continue.</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <label class="modal-input-label">Current password</label>
+      <input class="modal-input blue" type="password" id="reauthPassword" placeholder="Enter your password" />
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary btn-sm" id="reauthCancel">Cancel</button>
+      <button class="btn btn-primary btn-sm" id="reauthConfirm">
+        <i data-lucide="lock-open"></i> Verify &amp; continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── UPGRADE MODAL ── -->
+<div class="modal-overlay" id="upgradeModal">
+  <div class="modal upgrade-modal">
+    <div class="modal-head">
+      <div class="modal-icon info"><i data-lucide="zap"></i></div>
+      <div class="modal-head-text">
+        <h3>Upgrade your plan</h3>
+        <p>Choose the plan that fits your needs. Cancel anytime.</p>
+      </div>
+    </div>
+    <div class="upgrade-plans">
+      <div class="plan-card" data-plan="pro" data-price="₹299/mo" data-storage="100 GB">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">₹299 <span>/ month</span></div>
+        <div class="plan-storage">100 GB storage</div>
+        <ul>
+          <li><i data-lucide="check"></i> 100 GB storage</li>
+          <li><i data-lucide="check"></i> File versioning</li>
+          <li><i data-lucide="check"></i> Priority support</li>
+        </ul>
+      </div>
+      <div class="plan-card selected" data-plan="teams" data-price="₹799/mo" data-storage="1 TB">
+        <div class="plan-badge-popular">Popular</div>
+        <div class="plan-name">Teams</div>
+        <div class="plan-price">₹799 <span>/ month</span></div>
+        <div class="plan-storage">1 TB storage</div>
+        <ul>
+          <li><i data-lucide="check"></i> 1 TB storage</li>
+          <li><i data-lucide="check"></i> Shared workspaces</li>
+          <li><i data-lucide="check"></i> Advanced analytics</li>
+          <li><i data-lucide="check"></i> Custom domain</li>
+        </ul>
+      </div>
+      <div class="plan-card" data-plan="enterprise" data-price="₹1,999/mo" data-storage="5 TB">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">₹1,999 <span>/ month</span></div>
+        <div class="plan-storage">5 TB storage</div>
+        <ul>
+          <li><i data-lucide="check"></i> 5 TB storage</li>
+          <li><i data-lucide="check"></i> Dedicated support</li>
+          <li><i data-lucide="check"></i> SSO &amp; audit logs</li>
+          <li><i data-lucide="check"></i> SLA guarantee</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary btn-sm" id="upgradeCancel">Cancel</button>
+      <button class="btn btn-blue btn-sm" id="upgradeConfirm">
+        <i data-lucide="credit-card"></i> Continue to checkout
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SIDEBAR NAV ──
+document.querySelectorAll('.sidebar-link[data-panel]').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+    link.classList.add('active');
+    document.getElementById('panel-' + link.dataset.panel).classList.add('active');
+  });
+});
+
+// ── MODAL HELPERS ──
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+lucide.createIcons();
+
+// DELETE FILES MODAL — enable confirm only when "DELETE" typed
+const deleteFilesInput   = document.getElementById('deleteFilesConfirmInput');
+const deleteFilesConfirm = document.getElementById('deleteFilesConfirm');
+deleteFilesInput.addEventListener('input', () => {
+  const ok = deleteFilesInput.value === 'DELETE';
+  deleteFilesConfirm.style.opacity = ok ? '1' : '0.4';
+  deleteFilesConfirm.style.pointerEvents = ok ? 'auto' : 'none';
+});
+document.getElementById('deleteFilesCancel').addEventListener('click', () => {
+  deleteFilesInput.value = ''; deleteFilesConfirm.style.opacity = '0.4';
+  deleteFilesConfirm.style.pointerEvents = 'none'; closeModal('deleteFilesModal');
+});
+
+// DELETE ACCOUNT MODAL — enable confirm only when "DELETE" typed
+const deleteAccountInput   = document.getElementById('deleteAccountConfirmInput');
+const deleteAccountConfirm = document.getElementById('deleteAccountConfirm');
+deleteAccountInput.addEventListener('input', () => {
+  const ok = deleteAccountInput.value === 'DELETE';
+  deleteAccountConfirm.style.opacity = ok ? '1' : '0.4';
+  deleteAccountConfirm.style.pointerEvents = ok ? 'auto' : 'none';
+});
+document.getElementById('deleteAccountCancel').addEventListener('click', () => {
+  deleteAccountInput.value = ''; deleteAccountConfirm.style.opacity = '0.4';
+  deleteAccountConfirm.style.pointerEvents = 'none'; closeModal('deleteAccountModal');
+});
+
+// UPGRADE MODAL — plan card selection
+document.querySelectorAll('.plan-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  });
+});
+document.getElementById('upgradeCancel').addEventListener('click', () => closeModal('upgradeModal'));
+document.getElementById('upgradeConfirm').addEventListener('click', () => {
+  const selected = document.querySelector('.plan-card.selected');
+  const planName  = selected?.dataset.plan  || 'Pro';
+  const planPrice = selected?.dataset.price || '$9/mo';
+  closeModal('upgradeModal');
+  showToastGlobal('info', 'Redirecting to checkout…', `${planName} plan · ${planPrice}`);
+});
+
+// RE-AUTH MODAL
+document.getElementById('reauthCancel').addEventListener('click', () => {
+  document.getElementById('reauthPassword').value = '';
+  closeModal('reauthModal');
+});
+
+// Expose openModal/closeModal globally for module script
+window._openModal  = openModal;
+window._closeModal = closeModal;
+
+// Global toast (accessible before module loads)
+window.showToastGlobal = function(type, title, message) {
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  const icons = { success: "✓", error: "✕", info: "i" };
+  toast.innerHTML = `
+    <div class="toast-icon">${icons[type]}</div>
+    <div class="toast-content">
+      <div class="toast-title">${title}</div>
+      <div class="toast-message">${message}</div>
+    </div>
+    <button class="toast-close">✕</button>
+  `;
+  document.getElementById("toastContainer").appendChild(toast);
+  toast.querySelector(".toast-close").addEventListener("click", () => {
+    toast.style.opacity = "0"; toast.style.transform = "translateX(60px)";
+    setTimeout(() => toast.remove(), 250);
+  });
+  setTimeout(() => {
+    toast.style.opacity = "0"; toast.style.transform = "translateX(60px)";
+    setTimeout(() => toast.remove(), 250);
+  }, 4000);
+};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, updateProfile, updatePassword, deleteUser, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, listAll, getMetadata, deleteObject } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBim7dnZd4iTH_zkxrwLbIcLZLNDzmIkw0",
+  authDomain: "cloud-file-storage-42db4.firebaseapp.com",
+  projectId: "cloud-file-storage-42db4",
+  storageBucket: "cloud-file-storage-42db4.firebasestorage.app",
+  messagingSenderId: "191005290693",
+  appId: "1:191005290693:web:58118d75963f61622ac0ac",
+  measurementId: "G-3JVXKJBVML"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const storage = getStorage(app);
+const STORAGE_LIMIT = 15 * 1024 * 1024 * 1024; // 15 GB
+let currentUser = null;
+
+const showToast = window.showToastGlobal;
+
+// ── SET BUTTON LOADING STATE ──
+function setLoading(btn, loading, originalHTML) {
+  if (loading) {
+    btn._orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<i data-lucide="loader-circle" style="animation:spin 0.8s linear infinite"></i> Working…`;
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = originalHTML || btn._orig;
+  }
+}
+
+// Spin keyframe injection
+const spinStyle = document.createElement('style');
+spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+document.head.appendChild(spinStyle);
+
+// ── AUTH STATE ──
+onAuthStateChanged(auth, (user) => {
+  if (!user) return window.location.href = "index.html";
+  currentUser = user;
+  document.getElementById("displayName").value = user.displayName || "";
+  document.getElementById("email").value = user.email;
+  document.getElementById("photoURL").value = user.photoURL || "";
+  document.getElementById("profilePhoto").src = user.photoURL ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName||'U')}&background=3b82f6&color=fff`;
+  document.getElementById("avatarName").textContent = user.displayName || user.email;
+  calculateStorageUsage();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+// ── LOGOUT ──
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  signOut(auth).then(() => window.location.href = "index.html");
+});
+
+// ── CANCEL ──
+document.getElementById("cancelBtn").addEventListener("click", () => {
+  window.location.href = "dashboard.html";
+});
+
+// ── UPDATE PROFILE ──
+document.getElementById("updateProfileBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("updateProfileBtn");
+  const displayName = document.getElementById("displayName").value.trim();
+  const photoURL    = document.getElementById("photoURL").value.trim();
+  setLoading(btn, true);
+  try {
+    await updateProfile(currentUser, {
+      displayName: displayName || null,
+      photoURL: photoURL || null
+    });
+    document.getElementById("profilePhoto").src = photoURL ||
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName||'U')}&background=3b82f6&color=fff`;
+    document.getElementById("avatarName").textContent = displayName || currentUser.email;
+    showToast("success", "Profile Updated", "Your profile has been saved.");
+  } catch (err) {
+    showToast("error", "Update Failed", err.message);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ── UPLOAD PHOTO ──
+document.getElementById("photoInput").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast("error", "File Too Large", "Profile photo must be under 2 MB."); return; }
+  showToast("info", "Uploading…", "Uploading your photo.");
+  try {
+    const photoRef = ref(storage, `profile-photos/${currentUser.uid}/${file.name}`);
+    await uploadBytes(photoRef, file);
+    const photoURL = await getDownloadURL(photoRef);
+    await updateProfile(currentUser, { photoURL });
+    document.getElementById("profilePhoto").src = photoURL;
+    document.getElementById("photoURL").value = photoURL;
+    showToast("success", "Photo Uploaded", "Profile photo updated.");
+  } catch (err) {
+    showToast("error", "Upload Failed", err.message);
+  }
+});
+
+// ── CHANGE PASSWORD (with re-auth fallback) ──
+document.getElementById("changePasswordBtn").addEventListener("click", () => attemptPasswordChange());
+
+async function attemptPasswordChange(reauthDone = false) {
+  const newPw  = document.getElementById("newPassword").value;
+  const confPw = document.getElementById("confirmPassword").value;
+  if (!newPw || !confPw) { showToast("error", "Missing Fields", "Please fill in both password fields."); return; }
+  if (newPw !== confPw)  { showToast("error", "Mismatch", "Passwords do not match."); return; }
+  if (newPw.length < 6) { showToast("error", "Too Short", "Password must be at least 6 characters."); return; }
+
+  const btn = document.getElementById("changePasswordBtn");
+  setLoading(btn, true);
+  try {
+    await updatePassword(currentUser, newPw);
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+    showToast("success", "Password Changed", "Your password has been updated.");
+  } catch (err) {
+    if (err.code === 'auth/requires-recent-login') {
+      openReauth(() => attemptPasswordChange(true));
+    } else {
+      showToast("error", "Failed", err.message);
+    }
+  } finally {
+    setLoading(btn, false);
+  }
+}
+
+// ── RE-AUTH HELPER ──
+let reauthCallback = null;
+function openReauth(callback) {
+  reauthCallback = callback;
+  document.getElementById('reauthPassword').value = '';
+  window._openModal('reauthModal');
+}
+
+document.getElementById('reauthConfirm').addEventListener('click', async () => {
+  const pw  = document.getElementById('reauthPassword').value;
+  const btn = document.getElementById('reauthConfirm');
+  if (!pw) { showToast("error", "Required", "Please enter your current password."); return; }
+  setLoading(btn, true);
+  try {
+    const cred = EmailAuthProvider.credential(currentUser.email, pw);
+    await reauthenticateWithCredential(currentUser, cred);
+    window._closeModal('reauthModal');
+    document.getElementById('reauthPassword').value = '';
+    if (reauthCallback) { reauthCallback(); reauthCallback = null; }
+  } catch (err) {
+    showToast("error", "Wrong Password", "The password you entered is incorrect.");
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ── DELETE ALL FILES ──
+document.getElementById("deleteFilesBtn").addEventListener("click", () => {
+  document.getElementById('deleteFilesConfirmInput').value = '';
+  document.getElementById('deleteFilesConfirm').style.opacity = '0.4';
+  document.getElementById('deleteFilesConfirm').style.pointerEvents = 'none';
+  window._openModal('deleteFilesModal');
+});
+
+document.getElementById('deleteFilesConfirm').addEventListener('click', async () => {
+  const btn = document.getElementById('deleteFilesConfirm');
+  setLoading(btn, true);
+  try {
+    // Recursively list + delete all files including subfolders
+    async function deleteFolder(folderRef) {
+      const res = await listAll(folderRef);
+      for (const item of res.items) await deleteObject(item);
+      for (const prefix of res.prefixes) await deleteFolder(prefix);
+    }
+    await deleteFolder(ref(storage, `users/${currentUser.uid}`));
+    window._closeModal('deleteFilesModal');
+    document.getElementById('deleteFilesConfirmInput').value = '';
+    showToast("success", "Files Deleted", "All your vault files have been permanently deleted.");
+    await calculateStorageUsage();
+  } catch (err) {
+    if (err.code === 'auth/requires-recent-login') {
+      window._closeModal('deleteFilesModal');
+      openReauth(() => document.getElementById('deleteFilesBtn').click());
+    } else {
+      showToast("error", "Failed", err.message);
+    }
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+// ── DELETE ACCOUNT ──
+document.getElementById("deleteAccountBtn").addEventListener("click", () => {
+  document.getElementById('deleteAccountConfirmInput').value = '';
+  document.getElementById('deleteAccountConfirm').style.opacity = '0.4';
+  document.getElementById('deleteAccountConfirm').style.pointerEvents = 'none';
+  window._openModal('deleteAccountModal');
+});
+
+document.getElementById('deleteAccountConfirm').addEventListener('click', () => attemptDeleteAccount());
+
+async function attemptDeleteAccount() {
+  const btn = document.getElementById('deleteAccountConfirm');
+  setLoading(btn, true);
+  try {
+    // Delete all files first
+    async function deleteFolder(folderRef) {
+      const res = await listAll(folderRef);
+      for (const item of res.items) await deleteObject(item);
+      for (const prefix of res.prefixes) await deleteFolder(prefix);
+    }
+    await deleteFolder(ref(storage, `users/${currentUser.uid}`));
+    await deleteUser(currentUser);
+    window._closeModal('deleteAccountModal');
+    showToast("success", "Account Deleted", "Your account has been permanently deleted.");
+    setTimeout(() => window.location.href = "index.html", 2000);
+  } catch (err) {
+    if (err.code === 'auth/requires-recent-login') {
+      window._closeModal('deleteAccountModal');
+      openReauth(() => attemptDeleteAccount());
+    } else {
+      showToast("error", "Failed", err.message);
+    }
+  } finally {
+    setLoading(btn, false);
+  }
+}
+
+// ── UPGRADE PLAN ──
+document.getElementById("upgradePlanBtn").addEventListener("click", () => window._openModal('upgradeModal'));
+
+// ── CALCULATE STORAGE ──
+async function calculateStorageUsage() {
+  if (!currentUser) return;
+  try {
+    async function sumFolder(folderRef) {
+      const res = await listAll(folderRef);
+      let size = 0;
+      for (const item of res.items) {
+        try { const m = await getMetadata(item); size += m.size || 0; } catch {}
+      }
+      for (const prefix of res.prefixes) size += await sumFolder(prefix);
+      return size;
+    }
+    const totalSize = await sumFolder(ref(storage, `users/${currentUser.uid}`));
+    const usedGB  = (totalSize / (1024 * 1024 * 1024)).toFixed(2);
+    const freeGB  = ((STORAGE_LIMIT - totalSize) / (1024 * 1024 * 1024)).toFixed(2);
+    const pct     = Math.min((totalSize / STORAGE_LIMIT) * 100, 100);
+
+    document.getElementById("storageBarFill").style.width = `${pct}%`;
+    document.getElementById("storageText").textContent    = `${usedGB} GB / 15 GB`;
+    document.getElementById("storageFree").textContent    = `${freeGB} GB free`;
+    document.getElementById("ringPercent").textContent    = `${Math.round(pct)}%`;
+
+    const circumference = 188.5;
+    document.getElementById("storageRingFill").style.strokeDashoffset =
+      circumference - (pct / 100) * circumference;
+
+    if (pct > 80) {
+      document.getElementById("storageBarFill").style.background = "var(--rose)";
+      document.getElementById("storageRingFill").style.stroke    = "var(--rose)";
+      document.getElementById("ringPercent").style.color         = "var(--rose)";
+    }
+  } catch {}
+}
+</script>
+</body>
+</html>

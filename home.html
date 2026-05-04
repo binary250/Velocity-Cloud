@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velocity Cloud | Enterprise-Grade Object Storage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-bright: #111111;
+      --border: #1f1f1f;
+      --border-bright: #2e2e2e;
+      --text: #ffffff;
+      --text-muted: #a1a1aa;
+      --primary: #3b82f6;
+      --font-sans: 'Geist', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --container: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Layout Utility */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Global Header */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Hero Section - The "Dashboard" Look */
+    .hero {
+      padding: 160px 0 100px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(40% 40% at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin-bottom: 64px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 12px;
+      height: 1px;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 72px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #e5e5e5;
+    }
+
+    .btn-secondary {
+      background: var(--surface-bright);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+    }
+
+    /* Feature Grid (Strict Bento) */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      display: block;
+    }
+
+    .features {
+      padding: 100px 0;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      /* Creates the border effect */
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .grid-item {
+      background: var(--bg);
+      padding: 48px;
+      transition: background 0.2s;
+    }
+
+    .grid-item:hover {
+      background: var(--surface);
+    }
+
+    .grid-item i {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .grid-item h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .grid-item p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Stats Line */
+    .stats-bar {
+      border-top: 1px solid var(--border);
+      padding: 60px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .stat-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-card p {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 100px 0 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 968px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <i class="ph-fill ph-cloud-check"></i>
+        Velocity Cloud
+      </a>
+      <div class="nav-links">
+        <a href="#">Engine</a>
+        <a href="#">Compliance</a>
+        <a href="#">Security</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-secondary">Documentation</a>
+        <a href="index.html" class="btn btn-primary">Console</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-kicker">INFRASTRUCTURE AS CODE</div>
+          <h1>Distributed object storage for the exabyte era.</h1>
+          <p>The global storage layer designed for high-performance applications. Native S3 compatibility with sub-50ms
+            global latency.</p>
+          <div style="margin-top: 40px; display: flex; gap: 12px;">
+            <a href="#" class="btn btn-primary" style="padding: 12px 24px;">Start Building</a>
+            <a href="#" class="btn btn-secondary" style="padding: 12px 24px;">View SDKs</a>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span>UPTIME SLA</span>
+            <p>99.999%</p>
+          </div>
+          <div class="stat-card">
+            <span>REGIONS</span>
+            <p>42</p>
+          </div>
+          <div class="stat-card">
+            <span>DURABILITY</span>
+            <p>11 Nines</p>
+          </div>
+          <div class="stat-card">
+            <span>CERTIFIED</span>
+            <p>SOC2/HIPAA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <span class="section-label">Core Capabilities</span>
+        <div class="grid-layout">
+          <div class="grid-item">
+            <i class="ph-bold ph-shield-check"></i>
+            <h3>Identity-First Security</h3>
+            <p>Zero-trust architecture with per-object encryption and granular IAM policies integrated natively.</p>
+          </div>
+          <div class="grid-item">
+            <i class="ph-bold ph-chart-line-up"></i>
+            <h3>Global Acceleration</h3>
+            <p>Data is automatically cached at the edge, reducing TTFB by up to 80% for global audiences.</p>
+          </div>
+          <div class="grid-item">
+            <i class="ph-bold ph-terminal"></i>
+            <h3>Developer Native</h3>
+            <p>Full API parity with AWS S3. Deploy in seconds using our Terraform provider or CLI.</p>
+          </div>
+          <div class="grid-item">
+            <i class="ph-bold ph-intersect"></i>
+            <h3>Auto-Replication</h3>
+            <p>Configurable multi-region replication for disaster recovery and local regulatory compliance.</p>
+          </div>
+          <div class="grid-item">
+            <i class="ph-bold ph-cube"></i>
+            <h3>Elastic Scaling</h3>
+            <p>No more provisioning. Storage buckets scale infinitely without performance degradation.</p>
+          </div>
+          <div class="grid-item">
+            <i class="ph-bold ph-activity"></i>
+            <h3>Observability</h3>
+            <p>Real-time metrics and structured logs exported to Prometheus, Datadog, or Grafana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo" style="margin-bottom: 24px;">
+          <i class="ph-fill ph-cloud-check"></i>
+          Velocity Cloud
+        </a>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">Providing high-performance storage
+          infrastructure for the world's most demanding applications.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Object Storage</a></li>
+          <li><a href="#">Block Storage</a></li>
+          <li><a href="#">CDN</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
